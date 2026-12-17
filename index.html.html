@@ -1,0 +1,651 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>GN Estética &amp; Beleza</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Site de um espaço de estética no centro de São Bernardo do Campo. Visual editorial e sóbrio: fundo off-white, verde-escuro, títulos em serifa grande, cantos retos e botões com seta. Mostra áreas de atendimento, apresentação, galeria do espaço, dúvidas, horários e endereço, e leva ao WhatsApp para agendar. Tem uma área administrativa para trocar as fotos. Também pode ser chamado de clínica de estética, salão de beleza ou site de agendamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Jost:wght@300;500;600&display=swap">
+<style>
+/* Layout: editorial e sóbrio. Fundo off-white, faixas em tons de verde-claro e bege, seção final em verde-escuro. Títulos grandes em serifa com palavra em itálico verde-sálvia, rótulos em caixa-alta espaçada, cantos retos, botões com seta. Sem animações. */
+:root{
+  --bg:#F6F5F1; --ink:#2E3D36; --muted:#66706A; --line:#D9DAD2; --line-strong:#A9AFA5;
+  --green:#344940; --btn:#2F3D37; --btn-hover:#222E29; --pale:#E9ECDF; --sage:#6F8266;
+  --band-tag:#E8EBDF; --band-about:#E4E8DF; --band-steps:#EDE9DF; --band-book:#EEEEE7;
+  --ok:#3F7D5B; --warn:#A8582F;
+  --serif:"Newsreader","Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mark:"Jost","Helvetica Neue",Arial,sans-serif;
+  --gl:max(24px,env(safe-area-inset-left,0px)); --gr:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2 em,h1 em{font-style:italic;color:var(--sage)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{scroll-margin-top:96px}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.sec{padding-block:5rem}
+.eyebrow{display:block;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:1.6rem}
+.h2{font-size:clamp(2.5rem,6vw,4.2rem)}
+.lede{color:var(--muted);font-size:1.12rem;max-width:34em;margin-top:1.4rem}
+.arr{width:1.15em;height:1.15em;flex:none}
+
+/* botões e links */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:2.4rem;min-width:260px;padding:1.2rem 1.6rem;border:1px solid var(--btn);background:var(--btn);color:#fff;font:400 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.out:hover{background:var(--ink);color:#fff}
+.btn.pale{background:var(--pale);border-color:var(--pale);color:var(--ink)}
+.btn.pale:hover{background:#fff;border-color:#fff}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.tl{display:inline-flex;align-items:center;gap:.7rem;padding-bottom:.6rem;border-bottom:1px solid var(--line-strong);text-decoration:none;font-size:1rem}
+.tl:hover{border-bottom-color:currentColor}
+
+/* cabeçalho */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:92px}
+.brand{display:grid;gap:.2rem;text-decoration:none;font-family:var(--mark);color:var(--ink);line-height:1}
+.brand b{font-weight:300;font-size:2.3rem;letter-spacing:.34em;margin-right:-.34em}
+.brand i{font-style:normal;font-weight:500;font-size:.78rem;letter-spacing:.3em}
+.brand small{font-weight:600;font-size:.5rem;letter-spacing:.26em}
+.menu-btn{display:inline-flex;align-items:center;gap:.6rem;border:0;background:transparent;color:var(--muted);font:400 1.1rem var(--sans);cursor:pointer;padding:.5rem 0}
+.menu-btn svg{width:1.1em;height:1.1em}
+.nav{display:none}
+.nav.open{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:.6rem var(--gr) 1.8rem var(--gl);border-bottom:1px solid var(--line)}
+.nav a{text-decoration:none;color:var(--ink);padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.nav .nav-cta{grid-column:1/-1;margin-top:1.6rem;border:1px solid var(--ink);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:center;gap:.8rem}
+@media (min-width:960px){
+  .menu-btn{display:none}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:2.2rem;padding:0;border:0;background:transparent}
+  .nav a{padding:.4rem 0;border:0;font-size:.95rem;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  .nav .nav-cta{margin:0;padding:.85rem 1.3rem;color:var(--ink)}
+  .nav .nav-cta:hover{background:var(--ink);color:#fff}
+}
+
+/* imagens (genéricas, para substituir depois) */
+.ph{display:block;width:100%;height:100%;object-fit:cover;background:#DDE1D5}
+
+/* hero */
+.hero{display:grid}
+.hero-copy{padding:3.4rem var(--gr) 3.6rem var(--gl)}
+.hero h1{font-size:clamp(3.1rem,8.4vw,5.8rem);margin-bottom:1.8rem}
+.hero .sub{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:1.8rem;max-width:20em}
+.hero .lede{margin:0 0 2.2rem}
+.status{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-size:.92rem;color:var(--muted)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:var(--ok)}
+.status.closed .dot{background:var(--warn)}
+.hero-photo{position:relative;margin:0;aspect-ratio:4/5;max-height:80vh}
+.hero-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:6rem var(--gr) 2rem var(--gl);background:linear-gradient(to top,rgba(18,24,21,.72),rgba(18,24,21,0));color:#fff}
+.hero-photo b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.01em;margin-bottom:.9rem}
+.hero-photo span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+@media (min-width:960px){
+  .hero{grid-template-columns:1fr 1fr;min-height:700px}
+  .hero-copy{align-self:center;padding:5rem 4rem 5rem max(40px,var(--gl))}
+  .hero-photo{aspect-ratio:auto;max-height:none}
+}
+
+.tagline{background:var(--band-tag);text-align:center;padding:2.6rem var(--gr) 2.6rem var(--gl);font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.3}
+.tagline em{display:block;font-style:italic;color:var(--sage)}
+
+/* áreas de atendimento */
+.list{display:grid;margin-top:3rem}
+.item{border-top:1px solid var(--line-strong);padding:2.2rem 0 3rem}
+.item small{display:block;font-size:.92rem;color:var(--muted);margin-bottom:2rem}
+.item h3{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:1.4rem}
+.item p{color:var(--muted);margin-bottom:2rem;max-width:30em}
+.note{color:var(--muted);font-size:.95rem;margin-top:1rem;max-width:44em}
+@media (min-width:760px){.list{grid-template-columns:1fr 1fr;column-gap:4rem}}
+
+/* quem cuida */
+.about{background:var(--band-about)}
+.about .wrap{display:grid;gap:3rem;align-items:center}
+.about p.body{color:var(--ink);margin-top:1.6rem;max-width:32em}
+.about .tl{margin-top:2.4rem}
+.about .pic{aspect-ratio:4/5;max-width:440px;width:100%}
+@media (min-width:860px){.about .wrap{grid-template-columns:1.1fr .9fr;gap:5rem}}
+
+/* passos */
+.steps-sec{background:var(--band-steps)}
+.steps{display:grid;gap:2.6rem;margin-top:3.4rem;list-style:none;padding:0}
+.steps li{display:grid;gap:.9rem;align-content:start}
+.steps .n{font-family:var(--serif);font-style:italic;font-size:2.8rem;line-height:1;color:var(--sage)}
+.steps h3{font-size:2.2rem}
+.steps p{color:var(--ink);max-width:24em}
+.steps-note{border-top:1px solid var(--line-strong);margin-top:3.4rem;padding-top:1.6rem;font-size:.95rem;max-width:44em}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:3rem}}
+
+/* agendamento */
+.book-sec{background:var(--band-book)}
+.book{display:grid;gap:3rem;margin-top:3rem;align-items:start}
+@media (min-width:960px){.book{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:4rem}}
+.panel{background:#FBFAF7;border:1px solid var(--line-strong);padding:clamp(1.4rem,3vw,2.4rem)}
+.field{display:grid;gap:.5rem;margin-bottom:1.6rem;border:0;padding:0;min-width:0}
+.field>label,.field>legend{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:0}
+.field input[type=text],.field input[type=date],.field select,.field textarea{width:100%;font:400 1rem var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:0;padding:.95rem 1rem}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.hint{font-size:.88rem;color:var(--muted)}
+.hint.err{color:var(--warn);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.pick{border:1px solid var(--line-strong);background:#fff;color:var(--ink);padding:.65rem 1rem;font:400 .92rem var(--sans);cursor:pointer;border-radius:0;font-variant-numeric:tabular-nums}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;pointer-events:none}
+.slot label{display:inline-block;padding:.65rem 1rem;border:1px solid var(--line-strong);background:#fff;cursor:pointer;font-size:.92rem;font-variant-numeric:tabular-nums}
+.slot label:hover{border-color:var(--ink)}
+.slot input:checked+label{background:var(--btn);border-color:var(--btn);color:#fff}
+.slot input:disabled+label{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.slot input:focus-visible+label{outline:2px solid var(--ink);outline-offset:2px}
+.send{display:grid;gap:.9rem;margin-top:.6rem}
+.send .btn{width:100%}
+.alt{font-size:.92rem;color:var(--muted)}
+.alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.side{display:grid;gap:2.4rem}
+.side h3{font-size:2rem;margin-bottom:1.1rem}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem .6rem;border-top:1px solid var(--line-strong);font-variant-numeric:tabular-nums}
+.hours li:last-child{border-bottom:1px solid var(--line-strong)}
+.hours li.today{background:var(--band-tag)}
+.hours li.off span:last-child{color:var(--muted)}
+.pay{color:var(--ink)}
+
+/* galeria */
+.gallery{display:grid;gap:1.6rem 1.5rem;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:3rem}
+@media (min-width:900px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gallery figure{margin:0}
+.gallery .frame{aspect-ratio:5/7}
+.gallery figcaption{margin-top:.9rem;font-size:.95rem;color:var(--muted)}
+
+/* faq */
+.faq{margin-top:3rem;max-width:880px}
+.faq details{border-top:1px solid var(--line-strong)}
+.faq details:last-child{border-bottom:1px solid var(--line-strong)}
+.faq summary{cursor:pointer;padding:1.5rem 0;list-style:none;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"▶";display:inline-block;font-size:.7rem;margin-right:.9rem;vertical-align:.12em}
+.faq details[open] summary::before{transform:rotate(90deg)}
+.faq details p{padding:0 0 1.6rem 1.6rem;color:var(--muted);max-width:40em}
+
+/* fechamento */
+.closing{background:var(--green);color:#F4F3EE;padding-block:5.5rem}
+.closing .wrap{display:grid;gap:4rem}
+.closing .eyebrow{color:#F4F3EE}
+.closing h2{font-size:clamp(2.8rem,7vw,4.6rem);margin-bottom:1.8rem}
+.closing .lede{color:#F4F3EE;margin:0 0 2.4rem}
+.closing h3{font-size:2.6rem;margin-bottom:1.8rem}
+.closing .info{display:grid;gap:1.8rem;font-size:1.12rem}
+.closing .tl{border-bottom-color:rgba(244,243,238,.55)}
+.closing .tl:hover{border-bottom-color:#fff}
+@media (min-width:900px){.closing .wrap{grid-template-columns:1.2fr .8fr;gap:6rem;align-items:start}}
+
+/* rodapé */
+footer{padding:4rem var(--gr) 6rem var(--gl);text-align:center;display:grid;gap:1.4rem;justify-items:center}
+footer .brand{justify-items:center;text-align:center}
+footer p{font-size:.98rem}
+footer .tl{margin-top:.6rem}
+.copy{font-size:.82rem;color:var(--muted)}
+
+.float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;min-width:0;gap:1.2rem;padding:1rem 1.3rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+
+.cta-wa{margin-top:2.2rem;display:grid;gap:.8rem;justify-items:start}
+.hint{font-size:.9rem;color:var(--muted)}
+.book2{display:grid;gap:3rem;margin-top:3.6rem}
+.book2 h3{font-size:2rem;margin-bottom:1.1rem}
+@media (min-width:860px){.book2{grid-template-columns:1fr 1fr;gap:5rem}}
+
+/* admin */
+#admin{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top,0px)}
+.adm{max-width:1000px;margin:0 auto;padding:2rem var(--gr) 9rem var(--gl)}
+.adm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.adm h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.8rem}
+.adm .lede{margin:0;font-size:1rem}
+.adm-grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.adm-card{border:1px solid var(--line-strong);background:#FBFAF7;padding:1.2rem;display:grid;gap:.9rem;align-content:start;min-width:0}
+.adm-card h3{font-size:1.5rem}
+.adm-card small{color:var(--muted);font-size:.9rem}
+.adm-thumb{aspect-ratio:var(--r);background:#DDE1D5;overflow:hidden}
+.adm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.adm-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.adm .btn{min-width:0;gap:1rem;padding:.85rem 1.2rem;font-size:.95rem}
+.adm label.btn{cursor:pointer}
+.adm-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.adm-card input[type=text]{width:100%;font:400 1rem var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:0;padding:.8rem .9rem}
+.adm-card input[type=text]:focus,.adm-file:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.adm-st{font-size:.88rem;color:var(--muted);min-height:1.3em}
+.adm-st.err{color:var(--warn);font-weight:600}
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line-strong);padding:1rem var(--gr) calc(1rem + env(safe-area-inset-bottom,0px)) var(--gl);display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.adm-bar .adm-st{flex:1 1 220px}
+.adm .btn[disabled]{opacity:.5;cursor:not-allowed}
+#adminLink{font-size:.85rem}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></symbol></svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="GN Estética e Beleza, início"><b>GN</b><i>ESTÉTICA &amp; BELEZA</i><small>SÃO BERNARDO DO CAMPO</small></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicos">Atendimentos</a>
+      <a href="#sobre">Quem cuida</a>
+      <a href="#espaco">O espaço</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+      <a class="nav-cta" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar horário <svg class="arr"><use href="#arr"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Estética · São Bernardo do Campo</span>
+      <h1>Seu momento de cuidado <em>começa aqui.</em></h1>
+      <p class="sub">Com horário marcado e atenção a cada detalhe.</p>
+      <p class="lede">Espaço de estética no Centro de São Bernardo do Campo, com atendimento de terça a sábado e horário estendido durante a semana.</p>
+      <a class="btn" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar meu horário <svg class="arr"><use href="#arr"/></svg></a>
+      <p class="status" id="status" aria-live="polite"><i class="dot"></i><span>Verificando horário…</span></p>
+    </div>
+    <figure class="hero-photo">
+      <!-- Trocar o src pela foto real da profissional ou do espaço -->
+      <img class="ph" data-slot="hero" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real">
+      <figcaption><b>GN Estética &amp; Beleza</b><span>Centro · São Bernardo do Campo</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="tagline">Atendimento acolhedor. Atenção a cada detalhe.<em>Tempo para você.</em></div>
+
+  <section class="sec" id="servicos">
+    <div class="wrap">
+      <span class="eyebrow">Áreas de atendimento</span>
+      <h2 class="h2">Por onde você<br>quer começar?</h2>
+      <p class="lede">Escolha a área que mais combina com você. Se ainda não sabe, peça uma avaliação pelo WhatsApp.</p>
+      <!-- Substituir por procedimentos reais, descrições e preços quando a proprietária confirmar -->
+      <div class="list">
+        <article class="item">
+          <small>01 /</small>
+          <h3>Cuidados faciais</h3>
+          <p>Cuidados para a saúde, a hidratação e o viço da pele do rosto.</p>
+          <a class="tl" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Cuidados%20faciais." target="_blank" rel="noopener">Agendar este serviço <svg class="arr"><use href="#arr"/></svg></a>
+        </article>
+        <article class="item">
+          <small>02 /</small>
+          <h3>Tratamentos corporais</h3>
+          <p>Cuidados para o corpo, pensados para bem-estar e autoestima.</p>
+          <a class="tl" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Tratamentos%20corporais." target="_blank" rel="noopener">Agendar este serviço <svg class="arr"><use href="#arr"/></svg></a>
+        </article>
+        <article class="item">
+          <small>03 /</small>
+          <h3>Depilação</h3>
+          <p>Pele macia, com atendimento cuidadoso e confortável.</p>
+          <a class="tl" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Depila%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar este serviço <svg class="arr"><use href="#arr"/></svg></a>
+        </article>
+        <article class="item">
+          <small>04 /</small>
+          <h3>Sobrancelhas e olhar</h3>
+          <p>Design e cuidados que valorizam a sua expressão.</p>
+          <a class="tl" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Sobrancelhas%20e%20olhar." target="_blank" rel="noopener">Agendar este serviço <svg class="arr"><use href="#arr"/></svg></a>
+        </article>
+      </div>
+      <p class="note">Os procedimentos, valores e indicações são passados no atendimento. Chame no WhatsApp para tirar dúvidas antes de marcar.</p>
+    </div>
+  </section>
+
+  <section class="sec about" id="sobre">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Quem vai cuidar de você</span>
+        <h2 class="h2">Cuidado que começa <em>por escutar você.</em></h2>
+        <p class="body">A apresentação da profissional responsável pelo espaço, com nome e formação, entra aqui. Enquanto isso, você pode tirar qualquer dúvida direto pelo WhatsApp.</p>
+        <a class="tl" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar um horário <svg class="arr"><use href="#arr"/></svg></a>
+      </div>
+      <div class="pic">
+        <!-- Trocar o src pela foto real da profissional -->
+        <img class="ph" data-slot="about" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec steps-sec" id="como">
+    <div class="wrap">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="h2">Agendar leva<br>menos de um minuto.</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Chame no WhatsApp</h3><p>Toque em agendar e envie a mensagem que já vem pronta.</p></li>
+        <li><span class="n">02</span><h3>Combine o horário</h3><p>Diga o serviço e o melhor dia. Respondemos com os horários livres.</p></li>
+        <li><span class="n">03</span><h3>Venha nos visitar</h3><p>Com o horário confirmado, é só chegar. O atendimento é presencial.</p></li>
+      </ol>
+      <p class="steps-note">Atendimento presencial. O horário só fica reservado depois da nossa confirmação.</p>
+    </div>
+  </section>
+
+  <section class="sec book-sec" id="horarios">
+    <div class="wrap">
+      <span class="eyebrow">Agendamento</span>
+      <h2 class="h2">Agende pelo <em>WhatsApp.</em></h2>
+      <p class="lede">Chame a gente, escolha o melhor dia e combine o horário. A confirmação é feita por lá.</p>
+      <div class="cta-wa">
+        <a class="btn" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Chamar no WhatsApp <svg class="arr"><use href="#arr"/></svg></a>
+        <p class="hint">(11) 93915-5391</p>
+      </div>
+      <div class="book2">
+        <div>
+          <h3>Horário de atendimento</h3>
+          <ul class="hours" id="hours">
+            <li data-wd="1" class="off"><span>Segunda</span><span>Fechado</span></li>
+            <li data-wd="2"><span>Terça</span><span>09h às 20h30</span></li>
+            <li data-wd="3"><span>Quarta</span><span>09h às 20h30</span></li>
+            <li data-wd="4"><span>Quinta</span><span>09h às 20h30</span></li>
+            <li data-wd="5"><span>Sexta</span><span>09h às 20h30</span></li>
+            <li data-wd="6"><span>Sábado</span><span>09h às 15h</span></li>
+            <li data-wd="0" class="off"><span>Domingo</span><span>Fechado</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Pagamento</h3>
+          <p class="pay">Cartão de crédito, cartão de débito e pagamento por aproximação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="espaco">
+    <div class="wrap">
+      <span class="eyebrow">Conheça a GN</span>
+      <h2 class="h2">Um espaço para<br>se sentir bem.</h2>
+      <p class="lede">Conheça os ambientes, no Centro de São Bernardo do Campo.</p>
+      <!-- Trocar cada src pela foto real do espaço e ajustar a legenda -->
+      <div class="gallery">
+        <figure><div class="frame"><img class="ph" data-slot="g1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real"></div><figcaption data-cap="g1">Recepção</figcaption></figure>
+        <figure><div class="frame"><img class="ph" data-slot="g2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real"></div><figcaption data-cap="g2">Sala de atendimento</figcaption></figure>
+        <figure><div class="frame"><img class="ph" data-slot="g3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real"></div><figcaption data-cap="g3">Detalhes do espaço</figcaption></figure>
+        <figure><div class="frame"><img class="ph" data-slot="g4" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23DDE1D5'/%3E%3Cg fill='none' stroke='%238C9A84' stroke-width='3' stroke-linejoin='round'%3E%3Crect x='140' y='155' width='120' height='90' rx='4'/%3E%3Ccircle cx='175' cy='185' r='9'/%3E%3Cpath d='M140 235l38-34 30 26 20-16 32 24'/%3E%3C/g%3E%3C/svg%3E" alt="Imagem ilustrativa, será substituída pela foto real"></div><figcaption data-cap="g4">Fachada</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="duvidas" style="padding-top:1rem">
+    <div class="wrap">
+      <span class="eyebrow">Antes de agendar</span>
+      <h2 class="h2">Dúvidas comuns,<br><em>respostas simples.</em></h2>
+      <div class="faq">
+        <details><summary>Como faço para agendar?</summary><p>Toque em Agendar para abrir o WhatsApp com a mensagem pronta. Combinamos o dia e o horário por lá.</p></details>
+        <details><summary>Quais são os dias e horários de atendimento?</summary><p>De terça a sexta, das 09h às 20h30, e aos sábados, das 09h às 15h. Domingo e segunda ficam fechados.</p></details>
+        <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Cartão de crédito, cartão de débito e pagamento por aproximação.</p></details>
+        <details><summary>Onde fica o espaço?</summary><p>Na Rua André Ritucci, 99, no Centro de São Bernardo do Campo, SP.</p></details>
+        <details><summary>Quanto custam os procedimentos?</summary><p>Os valores são informados no atendimento, de acordo com o procedimento. Chame no WhatsApp para saber mais.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="contato">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Fale com a GN</span>
+        <h2>Seu horário<br>está esperando.</h2>
+        <p class="lede">Agende e comece um cuidado pensado para você.</p>
+        <a class="btn pale" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp <svg class="arr"><use href="#arr"/></svg></a>
+      </div>
+      <div>
+        <h3>GN Estética &amp; Beleza</h3>
+        <div class="info">
+          <p>Rua André Ritucci, 99<br>Centro · São Bernardo do Campo</p>
+          <a class="tl" href="https://www.google.com/maps/search/?api=1&query=Rua%20Andr%C3%A9%20Ritucci%2C%2099%2C%20Centro%2C%20S%C3%A3o%20Bernardo%20do%20Campo%2C%20SP" target="_blank" rel="noopener" style="justify-self:start">Ver como chegar <svg class="arr"><use href="#arr"/></svg></a>
+          <p>Terça a sexta · 9h às 20h30<br>Sábado · 9h às 15h<br>Atendimento presencial</p>
+          <a class="tl" href="https://wa.me/5511939155391" target="_blank" rel="noopener" style="justify-self:start">(11) 93915-5391 <svg class="arr"><use href="#arr"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="admin" hidden></div>
+
+<footer>
+  <a class="brand" href="#inicio" aria-label="GN Estética e Beleza, início"><b>GN</b><i>ESTÉTICA &amp; BELEZA</i><small>SÃO BERNARDO DO CAMPO</small></a>
+  <p>Pagamento em cartão de crédito, débito e aproximação.</p>
+  <a class="tl" href="https://www.instagram.com/gn.esteticaebeleza/" target="_blank" rel="noopener">Instagram <svg class="arr"><use href="#arr"/></svg></a>
+  <p class="copy">© <span id="year">2026</span> GN Estética &amp; Beleza. Todos os direitos reservados.</p>
+</footer>
+
+<a class="btn float" href="https://wa.me/5511939155391?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">Agendar <svg class="arr"><use href="#arr"/></svg></a>
+
+<script type="application/ld+json" data-gn>
+{"@context":"https://schema.org","@type":"BeautySalon","name":"GN Estética & Beleza","telephone":"+55 11 93915-5391","url":"https://www.instagram.com/gn.esteticaebeleza/","sameAs":["https://www.instagram.com/gn.esteticaebeleza/"],"paymentAccepted":"Cartão de crédito, cartão de débito, pagamento por aproximação","address":{"@type":"PostalAddress","streetAddress":"Rua André Ritucci, 99","addressLocality":"São Bernardo do Campo","addressRegion":"SP","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}]}
+</script>
+
+<script type="application/json" id="gn-imgs" data-gn>{"images":{},"captions":{}}</script>
+<script data-gn>
+(function(){
+  var PRISTINE=document.body.innerHTML;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ---------- horário e status (fuso de São Paulo) ---------- */
+  var TZ='America/Sao_Paulo';
+  var HOURS={2:[540,1230],3:[540,1230],4:[540,1230],5:[540,1230],6:[540,900]};
+  var DAYS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var SHORT=['dom','seg','ter','qua','qui','sex','sáb'];
+  function pad(n){return String(n).padStart(2,'0')}
+  function hm(m){var h=Math.floor(m/60),mm=m%60;return pad(h)+'h'+(mm?pad(mm):'')}
+  function clock(m){return pad(Math.floor(m/60))+':'+pad(m%60)}
+  function spNow(){
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date());
+    function g(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value}
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];
+    return {y:+g('year'),m:+g('month'),d:+g('day'),wd:wd,min:(+g('hour'))*60+(+g('minute'))};
+  }
+  function lastStart(wd){var h=HOURS[wd];if(!h)return -1;var s=h[0],last=-1;while(s+60<=h[1]){last=s;s+=60}return last}
+
+  function renderStatus(){
+    var n=spNow(),h=HOURS[n.wd],el=$('#status'),txt=el.lastElementChild;
+    if(h&&n.min>=h[0]&&n.min<h[1]){el.className='status open';txt.textContent='Aberto agora · até '+hm(h[1])+' · Atendimento presencial';return}
+    var msg;
+    if(h&&n.min<h[0]){msg='hoje às '+hm(h[0])}
+    else{for(var i=1;i<=7;i++){var wd=(n.wd+i)%7;if(HOURS[wd]){msg=(i===1?'amanhã':DAYS[wd])+' às '+hm(HOURS[wd][0]);break}}}
+    el.className='status closed';txt.textContent='Fechado agora · abre '+msg;
+  }
+  function markToday(){var n=spNow();$$('#hours li').forEach(function(li){li.classList.toggle('today',+li.dataset.wd===n.wd)})}
+  renderStatus();markToday();setInterval(renderStatus,60000);
+  $('#year').textContent=spNow().y;
+
+  /* ---------- menu mobile ---------- */
+  var nav=$('#nav'),mb=$('#menuBtn');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+  /* ---------- fotos e área administrativa ---------- */
+  var SLOTS=[
+    {k:'hero',label:'Foto principal',where:'Primeira tela, ao lado do título',r:'4/5',alt:'GN Estética & Beleza'},
+    {k:'about',label:'Quem vai cuidar de você',where:'Seção de apresentação da profissional',r:'4/5',alt:'Profissional responsável'},
+    {k:'g1',label:'Galeria, foto 1',where:'Galeria do espaço',r:'5/7',cap:true},
+    {k:'g2',label:'Galeria, foto 2',where:'Galeria do espaço',r:'5/7',cap:true},
+    {k:'g3',label:'Galeria, foto 3',where:'Galeria do espaço',r:'5/7',cap:true},
+    {k:'g4',label:'Galeria, foto 4',where:'Galeria do espaço',r:'5/7',cap:true}
+  ];
+  var firstImg=$('[data-slot]'),PH=firstImg?firstImg.getAttribute('src'):'';
+  function readState(){
+    try{var o=JSON.parse($('#gn-imgs').textContent);o.images=o.images||{};o.captions=o.captions||{};return o}
+    catch(e){return {images:{},captions:{}}}
+  }
+  var STATE=readState();
+  function slotOf(k){for(var i=0;i<SLOTS.length;i++)if(SLOTS[i].k===k)return SLOTS[i]}
+  function altFor(k,st){var sl=slotOf(k),c=st.captions[k];return (sl&&sl.cap)?((c&&c.trim())||sl.label):(sl?sl.alt:'')}
+  function applyTo(root,st){
+    $$('[data-slot]',root).forEach(function(img){
+      var k=img.getAttribute('data-slot'),im=st.images[k];
+      if(im&&im.id){img.setAttribute('src','/_blob/'+im.id);img.setAttribute('alt',altFor(k,st))}
+    });
+    $$('[data-cap]',root).forEach(function(f){
+      var c=st.captions[f.getAttribute('data-cap')];
+      if(typeof c==='string'&&c.trim())f.textContent=c.trim();
+    });
+  }
+  applyTo(document,STATE);
+
+  function buildDoc(st){
+    var t=document.createElement('template');t.innerHTML=PRISTINE;
+    var c=t.content;
+    $$('script',c).forEach(function(sc){if(!sc.hasAttribute('data-gn'))sc.remove()});
+    c.getElementById('gn-imgs').textContent=JSON.stringify(st).replace(/</g,'\\u003c');
+    applyTo(c,st);
+    var holder=document.createElement('div');holder.appendChild(c);
+    var css='',styles=$$('style',document.head);
+    for(var i=0;i<styles.length;i++){if(styles[i].textContent.indexOf('[hidden]')>-1){css=styles[i].textContent;break}}
+    if(!css&&styles[0])css=styles[0].textContent;
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+css+'</style></head><body>'+holder.innerHTML+'</body></html>';
+  }
+
+  function shrink(file){
+    return new Promise(function(res){
+      if(!/^image\/(jpeg|png|webp)$/.test(file.type))return res(file);
+      var u=URL.createObjectURL(file),im=new Image();
+      im.onload=function(){
+        URL.revokeObjectURL(u);
+        var w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,1800/Math.max(w,h));
+        if(sc===1&&file.size<1500000)return res(file);
+        var cv=document.createElement('canvas');cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        cv.toBlob(function(b){res(b||file)},'image/jpeg',.86);
+      };
+      im.onerror=function(){URL.revokeObjectURL(u);res(file)};
+      im.src=u;
+    });
+  }
+
+  var admin=$('#admin'),capAssets=null,capArt=null,capsDone=false,draft=null,busy=false,msgEl=null;
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function dirty(){return JSON.stringify(draft)!==JSON.stringify(STATE)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function errText(e){
+    var c=e&&e.code;
+    if(c==='too_large')return 'O arquivo é grande demais.';
+    if(c==='unsupported_type')return 'Use uma imagem JPG, PNG ou WebP.';
+    if(c==='quota_or_state')return 'O armazenamento da página está cheio.';
+    if(c==='rate_limited')return 'Muitas tentativas seguidas. Aguarde um instante.';
+    if(c==='not_writer'||c==='not_granted')return 'Sua conta não pode editar esta página.';
+    return 'Não foi possível concluir. Tente de novo.';
+  }
+  function setMsg(t,err){if(msgEl){msgEl.textContent=t||'';msgEl.className='adm-st'+(err?' err':'')}}
+
+  function render(){
+    var top=admin.scrollTop;
+    admin.innerHTML='';
+    var box=el('div','adm');
+    var head=el('div','adm-head');
+    var hd=el('div');
+    hd.appendChild(el('span','eyebrow','Área administrativa'));
+    hd.appendChild(el('h2',null,'Fotos do site'));
+    if(capsDone&&capAssets&&capArt)hd.appendChild(el('p','lede','Escolha uma foto para cada lugar. Depois toque em Publicar alterações para o site público mostrar as novas imagens.'));
+    head.appendChild(hd);
+    var back=el('a','btn out','Voltar ao site');back.href='#inicio';head.appendChild(back);
+    box.appendChild(head);
+
+    if(!capsDone){box.appendChild(el('p','lede','Verificando o acesso…'))}
+    else if(!(capAssets&&capArt)){box.appendChild(el('p','lede','Esta área é só para quem pode editar a página. Abra o link com a conta do proprietário.'))}
+    else{
+      var grid=el('div','adm-grid');
+      SLOTS.forEach(function(sl){
+        var card=el('div','adm-card');
+        card.appendChild(el('h3',null,sl.label));
+        card.appendChild(el('small',null,sl.where));
+        var th=el('div','adm-thumb');th.style.setProperty('--r',sl.r);
+        var im=document.createElement('img');
+        var cur=draft.images[sl.k];
+        im.src=(cur&&cur.id)?'/_blob/'+cur.id:PH;
+        im.alt='';
+        th.appendChild(im);card.appendChild(th);
+        var row=el('div','adm-row');
+        var lab=el('label','btn');
+        var inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.className='adm-file';
+        var sp=el('span',null,(cur&&cur.id)?'Trocar foto':'Escolher foto');
+        lab.appendChild(inp);lab.appendChild(sp);
+        inp.addEventListener('change',function(){if(inp.files&&inp.files[0])upload(sl.k,inp.files[0],card)});
+        row.appendChild(lab);
+        if(cur&&cur.id){
+          var rm=el('button','btn out','Remover');rm.type='button';
+          rm.addEventListener('click',function(){delete draft.images[sl.k];render()});
+          row.appendChild(rm);
+        }
+        card.appendChild(row);
+        if(sl.cap){
+          var ci=document.createElement('input');ci.type='text';ci.setAttribute('aria-label','Legenda de '+sl.label);
+          var def=$('[data-cap="'+sl.k+'"]',document);
+          ci.value=draft.captions[sl.k]!=null?draft.captions[sl.k]:(def?def.textContent:'');
+          ci.placeholder='Legenda';
+          ci.addEventListener('input',function(){draft.captions[sl.k]=ci.value;barUpdate()});
+          card.appendChild(ci);
+        }
+        var st=el('p','adm-st');st.setAttribute('data-st',sl.k);card.appendChild(st);
+        grid.appendChild(card);
+      });
+      box.appendChild(grid);
+      var bar=el('div','adm-bar');
+      msgEl=el('p','adm-st');msgEl.setAttribute('role','status');msgEl.setAttribute('aria-live','polite');
+      bar.appendChild(msgEl);
+      var pub=el('button','btn','Publicar alterações');pub.type='button';pub.id='admPub';
+      pub.addEventListener('click',publish);
+      bar.appendChild(pub);
+      admin.appendChild(box);admin.appendChild(bar);
+      admin.scrollTop=top;barUpdate();return;
+    }
+    admin.appendChild(box);admin.scrollTop=top;
+  }
+  function barUpdate(){
+    var b=$('#admPub');if(!b)return;
+    b.disabled=busy||!dirty();
+    if(!busy)setMsg(dirty()?'Há alterações ainda não publicadas.':'Tudo publicado.');
+  }
+  function upload(k,file,card){
+    if(busy)return;busy=true;barUpdate();
+    var st=$('[data-st="'+k+'"]',card);
+    if(st){st.className='adm-st';st.textContent='Enviando…'}
+    shrink(file).then(function(blob){return capAssets.upload(blob)}).then(function(r){
+      draft.images[k]={id:r.id};busy=false;render();
+    }).catch(function(e){
+      busy=false;barUpdate();
+      var s2=$('[data-st="'+k+'"]');if(s2){s2.className='adm-st err';s2.textContent=errText(e)}
+    });
+  }
+  function publish(){
+    if(busy||!dirty())return;
+    var out=clone(draft);
+    Object.keys(out.captions).forEach(function(k){if(!String(out.captions[k]).trim())delete out.captions[k]});
+    busy=true;barUpdate();setMsg('Publicando…');
+    capArt.publish(buildDoc(out)).then(function(){setMsg('Publicado. A página vai recarregar.')}).catch(function(e){
+      busy=false;barUpdate();
+      if(e&&e.code==='conflict')setMsg('A página foi alterada em outro lugar. Recarregando…',true);
+      else setMsg(errText(e),true);
+    });
+  }
+
+  function route(){
+    var on=location.hash==='#admin';
+    admin.hidden=!on;
+    document.documentElement.style.overflow=on?'hidden':'';
+    if(on){draft=clone(STATE);busy=false;render()}
+  }
+  window.addEventListener('hashchange',route);
+  if(window.claude&&window.claude.use){
+    Promise.all([window.claude.use('assets'),window.claude.use('artifact')]).then(function(r){
+      capAssets=r[0];capArt=r[1];capsDone=true;
+      if(capAssets&&capArt){
+        var f=$('footer'),cp=$('footer .copy');
+        if(f&&cp){var a=el('a','tl','Área administrativa');a.id='adminLink';a.href='#admin';f.insertBefore(a,cp)}
+      }
+      if(location.hash==='#admin')route();
+    }).catch(function(){capsDone=true;if(location.hash==='#admin')route()});
+  }else{capsDone=true}
+  if(location.hash==='#admin')route();
+})();
+</script>
+
+</body></html>
